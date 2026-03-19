@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPG Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="cursor"></div>
+
+    <ul class="navbar">
+  <li><a href="index.html">Home</a></li>
+  <li><a href="calculator.html">Calculator</a></li>
+  <li><a href="valencia.ortiz@stu.bcc.cuny.edu">Contact</a></li>
+</ul>
+<header>
+    <h1>MPG Calculator</h1>
+</header>
+
+<div class="calculator">
+    <img src="PinkGas.jpg" alt="Calculator Logo" class="logo">
+    <input type="number" id="miles" placeholder="Miles Traveled">
+    <input type="number" id="gallons" placeholder="Gallons Used">
+    <br>
+    <button onclick="calculateMPG()">Calculate MPG</button>
+    <p class="result" id="result"></p>
+</div>
+
+<footer>
+    &copy; 2026 Valencia Ortiz. All Rights Reserved 
+</footer>
+
+<script>
+function calculateMPG() {
+    let miles = parseFloat(document.getElementById('miles').value);
+    let gallons = parseFloat(document.getElementById('gallons').value);
+
+    if (isNaN(miles) || isNaN(gallons) || gallons === 0) {
+        document.getElementById('result').innerText = "Please enter valid numbers (gallons > 0).";
+        return;
+    }
+
+    let mpg = miles / gallons;
+    document.getElementById('result').innerText = "Your car gets " + mpg.toFixed(2) + " miles per gallon.";
+}
+</script>
+<script src="cursor.js"></script>
+</body>
+</html>
